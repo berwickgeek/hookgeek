@@ -1,0 +1,27 @@
+{
+  "name": "hookgeek-agent",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Minimal polling client that turns hookgeek webhook payloads into native macOS notifications, no Mac app required",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc",
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "jsonpath-plus": "^10.0.0",
+    "mustache": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/mustache": "^4.2.5",
+    "@types/node": "^20.14.0",
+    "tsx": "^4.15.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

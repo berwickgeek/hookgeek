@@ -1,0 +1,57 @@
+name: Hookgeek
+options:
+  bundleIdPrefix: com.berwickgeek
+  deploymentTarget:
+    macOS: "14.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_HARDENED_RUNTIME: YES
+    PRODUCT_NAME: Hookgeek
+    ARCHS: "arm64 x86_64"
+  configs:
+    Debug:
+      ONLY_ACTIVE_ARCH: YES
+    Release:
+      ONLY_ACTIVE_ARCH: NO
+
+targets:
+  Hookgeek:
+    type: application
+    platform: macOS
+    sources:
+      - path: Hookgeek
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.berwickgeek.hookgeek
+        # Sandbox disabled: for Developer-ID / unsigned local builds the unsandboxed
+        # path is simplest. Keychain, network and notifications all work without
+        # sandbox exceptions under Hardened Runtime.
+        ENABLE_APP_SANDBOX: NO
+        CODE_SIGN_ENTITLEMENTS: Hookgeek/Hookgeek.entitlements
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+    info:
+      path: Hookgeek/Info.plist
+      properties:
+        LSUIElement: YES
+        CFBundleDisplayName: hookgeek
+        NSHumanReadableCopyright: "© 2026 Jay McCormack"
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: YES
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+
+schemes:
+  Hookgeek:
+    build:
+      targets:
+        Hookgeek: all
+    run:
+      config: Debug
+    archive:
+      config: Release

@@ -1,0 +1,7 @@
+# xcodegen output — regenerate with `xcodegen generate`
+*.xcodeproj
+build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.swiftpm/

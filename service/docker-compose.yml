@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: hookgeek
+      POSTGRES_PASSWORD: hookgeek
+      POSTGRES_DB: hookgeek
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hookgeek -d hookgeek"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  service:
+    build: .
+    ports:
+      - "3100:3100"
+    environment:
+      DATABASE_URL: postgres://hookgeek:hookgeek@db:5432/hookgeek
+      PORT: 3100
+      NODE_ENV: production
+      PAYLOAD_RETENTION_DAYS: 14
+      ADMIN_API_TOKEN: ${ADMIN_API_TOKEN}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:

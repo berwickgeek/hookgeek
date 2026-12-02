@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>hookgeek app icon</title>
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#2e2e33"/>
+  <g transform="translate(210.5 247.9) scale(8.319)" fill="none" stroke="#ffffff">
+    <circle cx="44" cy="14" r="7" stroke-width="7"/>
+    <path d="M44 21 L44 44 C44 60 22 60 22 44 L22 37" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>
