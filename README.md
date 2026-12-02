@@ -4,6 +4,8 @@ Catch any inbound webhook at a unique URL and turn it into a native macOS notifi
 with per-listener rules for what the notification says and when it fires. Self-hosted:
 you run the service, on your own Postgres, on whatever platform you like.
 
+<p align="center"><img src="docs/images/screenshot.png" width="720" alt="The hookgeek Mac app: a listener with its endpoint, notification template, JSONPath filter, sound and a live preview, above a payload tree for building templates by clicking values."></p>
+
 > The name is provisional. See [Renaming](#renaming) if you want to change it.
 
 ## What it is
